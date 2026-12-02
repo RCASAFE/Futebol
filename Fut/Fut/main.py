@@ -146,7 +146,7 @@ def atualizar_placar():
         gols = int(request.form.get("gols", ""))
         assistencias = int(request.form.get("assistencias", ""))
         jogos = int(request.form.get("jogos", "1"))
-        id_eliminar = int(request.form.get("id_eliminar", "")
+        id_eliminar = int(request.form.get("id_eliminar", ""))
 
         if id_eliminar:
             deletar(id_eliminar)
