@@ -1,0 +1,276 @@
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+:root {
+    --background: #0b0d12;
+    --surface: #151922;
+    --surface-light: #1e2430;
+    --primary: #e63946;
+    --primary-hover: #ff4d5a;
+    --text: #f4f4f5;
+    --text-muted: #9ca3af;
+    --border: #2b303b;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* =================================
+   TÍTULOS E TEXTOS
+================================= */
+
+h1, h2, h3 {
+    color: var(--text);
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 2.2rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+}
+
+p {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* =================================
+   NAVEGAÇÃO
+================================= */
+
+nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: var(--text);
+    font-weight: 600;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+/* =================================
+   CONTEÚDO PRINCIPAL
+================================= */
+
+main {
+    width: min(1100px, 92%);
+    margin: 45px auto;
+}
+
+section, article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   FORMULÁRIOS
+================================= */
+
+form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+label {
+    display: block;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+}
+
+/* =================================
+   BOTÕES
+================================= */
+
+button, input[type="submit"] {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover, input[type="submit"]:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+button:active, input[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* =================================
+   TABELAS E RANKING
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 25px 0;
+}
+
+thead {
+    background: var(--surface-light);
+}
+
+th {
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+th, td {
+    padding: 16px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    color: var(--text);
+}
+
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: var(--surface-light);
+}
+
+/* =================================
+   LISTAS
+================================= */
+
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+/* =================================
+   MENSAGENS E DESTAQUES
+================================= */
+
+strong {
+    color: var(--text);
+}
+
+.error {
+    color: #ff646e;
+}
+
+.success {
+    color: #4ade80;
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 700px) {
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    main {
+        margin: 25px auto;
+    }
+
+    section, article {
+        padding: 18px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        padding: 12px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
