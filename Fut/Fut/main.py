@@ -146,13 +146,11 @@ def atualizar_placar():
         gols = int(request.form.get("gols", ""))
         assistencias = int(request.form.get("assistencias", ""))
         jogos = int(request.form.get("jogos", "1"))
-        escolha = request.form.get("escolha", "")
+        id_eliminar = int(request.form.get("id_eliminar", "")
 
-       
-
-        if min(id_usuario, gols, assistencias) < 0 or id_usuario == 0:
-            raise ValueError
-
+        if id_eliminar:
+            deletar(id_eliminar)
+            return render_template("adm.htmml")
         if jogos < 1:
             raise ValueError
 
