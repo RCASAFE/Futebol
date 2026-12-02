@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <a href="{{  url_for('login')  }}">Voltar para o loguin</a>
     <form action="/atualizar-placar" method="post">
     <input type="number" name="id_usuario" placeholder="ID do jogador" required>
     <input type="number" name="gols" placeholder="Número de gols" required>
