@@ -195,7 +195,7 @@ def deletar(id):
                 """, (id,))
     
             conn.commit()
-                return True
+            return True
 
     except Exception as e:
         print(f"Erro ao deletar usuário: {e}")
