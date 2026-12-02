@@ -142,15 +142,18 @@ def atualizar_placar():
         return redirect(url_for("login"))
 
     try:
+        id_eliminar = request.form.get("id_eliminar", "").strip()
+
+        # EXCLUIR USUÁRIO
+        if id_eliminar:
+            deletar(int(id_eliminar))
+            return render_template("adm.html")
+
         id_usuario = int(request.form.get("id_usuario", ""))
         gols = int(request.form.get("gols", ""))
         assistencias = int(request.form.get("assistencias", ""))
         jogos = int(request.form.get("jogos", "1"))
-        id_eliminar = int(request.form.get("id_eliminar", ""))
-
-        if id_eliminar:
-            deletar(id_eliminar)
-            return render_template("adm.htmml")
+        
         if jogos < 1:
             raise ValueError
 
