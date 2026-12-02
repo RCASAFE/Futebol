@@ -186,7 +186,7 @@ def deletar(id):
             cur.execute("""
                 DELETE FROM placar
                 WHERE id_usuarios = %s
-                """, (id_usuario,))
+                """, (id,))
             
            
             cur.execute("""
