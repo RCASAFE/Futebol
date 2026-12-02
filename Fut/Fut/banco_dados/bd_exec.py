@@ -182,6 +182,11 @@ def tabela():
 
 def deletar(id):
     try:
+         cur.execute("""
+                DELETE FROM placar
+                WHERE id_usuarios = %s
+            """, (id_usuario,))
+        
         with conn.cursor() as cur:
             cur.execute("""
                 DELETE FROM usuarios
