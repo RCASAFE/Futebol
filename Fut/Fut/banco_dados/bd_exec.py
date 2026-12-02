@@ -181,7 +181,17 @@ def tabela():
 
 
 def deletar(id):
-    with conn.cursor() as cur:
-        cur.execute("""
-                    DELETE usuarios WHERE id = %s
-                    """, (id))
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                DELETE FROM usuarios
+                WHERE id = %s
+            """, (id,))
+
+            conn.commit()
+            return True
+
+    except Exception as e:
+        print(f"Erro ao deletar usuário: {e}")
+        conn.rollback()
+        return False
